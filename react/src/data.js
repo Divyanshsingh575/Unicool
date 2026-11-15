@@ -41,22 +41,202 @@ export const productHighlights = [
   { icon: 'recycle', label: 'Custom Sizes Available' },
 ];
 
+// one source for the cooler spec table, the floor-area sizer and the model cards; covers = sq ft per unit
+// photo: product shots in assets/unicool
+const coolerModels = [
+  { cmh: 18000, cfm: 10600, motor: '1.1 kW', supply: '1 or 3 phase', covers: 1000, water: '10–15 L/h', discharge: 'Top / down / side', weight: '68 kg', tags: ['3 phase', '1 phase', 'VFD'], photo: 'assets/unicool/duct-18000.webp' },
+  { cmh: 22000, cfm: 12950, motor: '1.5 kW', supply: '1 or 3 phase', covers: 1200, water: '12–18 L/h', discharge: 'Top / down', weight: '77 kg', tags: ['3 phase', '1 phase', 'VFD'], photo: 'assets/unicool/duct-22000.webp' },
+  { cmh: 25000, cfm: 14715, motor: '2 kW', supply: '1 or 3 phase', covers: 1500, water: '12–18 L/h', discharge: 'Top / down', weight: '77 kg', tags: ['3 phase', '1 phase', 'VFD'], photo: 'assets/unicool/duct-25000.webp' },
+  { cmh: 30000, cfm: 17657, motor: '3 kW', supply: '3 or 1 phase', covers: 2000, water: '15–20 L/h', discharge: 'Top / down / side', weight: '100 kg', tags: ['3 phase', '1 phase', 'VFD'], photo: 'assets/unicool/duct-30000.webp' },
+  { cmh: 50000, cfm: 29450, motor: '4.5 kW', supply: '3 phase', covers: 3000, water: '25–30 L/h', discharge: 'Top / down', weight: '125 kg', tags: ['3 phase', 'VFD'], photo: 'assets/unicool/duct-50000.webp' },
+];
+
 export const products = [
   {
     photo: 'assets/pad-hero.png', badge: 'Best Seller', name: 'Honeycomb Cooling Pad',
     body: 'Hexagonal cellulose core for maximum wetted surface and low pressure drop.', meta: '50 / 100 / 150 / 200mm',
     flutes: ['5090', '6090', '7090'],
     features: [['snow', 'High Cooling Efficiency'], ['shield', 'Durable & Long Lasting'], ['leaf', 'Eco Friendly Material']],
+    // products with a slug get their own detail page at #/<slug>
+    slug: 'honeycomb-cooling-pad',
+    detail: {
+      eyebrow: 'Cellulose cooling pads',
+      title: 'Honeycomb cooling pads made on our own production line',
+      intro: [
+        'Evaporative cooling pads, also called cellulose or honeycomb cooling pads, are blocks of resin-treated kraft paper bonded in crossing flutes. Water runs down through the flutes while air is drawn across them, and the evaporation cools the air. They are the heart of every industrial air cooler, poultry house and greenhouse pad wall.',
+        'Unicool Ecotech makes every pad in-house at our plant in Nimbahera, Rajasthan, from resin treatment and corrugation to cutting and water testing. Depending on thickness, our pads reach up to ~93% cooling efficiency, and we supply them to cooler manufacturers, poultry farms, greenhouses and industrial plants.',
+      ],
+      photos: [
+        ['assets/process/step-8.jpg', 'Unicool honeycomb pad being water-tested'],
+        ['assets/pad-3d/top.jpg', 'Close-up of the honeycomb flutes'],
+        ['assets/process/step-9.jpg', 'Pad edges being finished by hand'],
+        ['assets/process/step-7.jpg', 'Pads stacked at the cutting station'],
+      ],
+      // each section: optional table (head + rows) and/or bullet list, then a note
+      sections: [
+        {
+          eyebrow: 'Grades and options',
+          title: '7090, 6090 and 5090 pads, cut to size',
+          head: ['Option', 'Choices'],
+          rows: [
+            ['Grade', '7090 (7 mm flute), 6090 (6 mm flute) and 5090 (5 mm flute)'],
+            ['Flute angle', '45° × 45°, 60° × 30° or 45° × 15°'],
+            ['Thickness', '50, 100, 150 and 200 mm; other sizes to order'],
+            ['Colours', 'Brown, biscuit, green-brown, or one side black coated'],
+            ['Options', 'Anti-bacterial formula'],
+            ['Sizes', 'Custom sizes to order, for coolers of any brand'],
+          ],
+          note: '7090 pads have taller flutes, so air passes with less resistance; they suit poultry houses, greenhouses and large pad walls. 6090 is the balanced all-rounder for industrial coolers and air washers. 5090 pads pack the most surface per block and suit air coolers where compact pads must cool hard.',
+        },
+      ],
+    },
   },
   {
     photo: 'assets/cooler/cooler-top.webp', name: 'Industrial Air Cooler',
     body: 'Heavy-duty evaporative cooler for factories, warehouses and sheds, fitted with Unicool honeycomb pads.', meta: 'Side & top discharge',
     features: [['snow', 'Fitted with Honeycomb Pads'], ['bolt', 'Low Power Consumption'], ['shield', 'Rust-Free Body']],
+    slug: 'industrial-air-cooler',
+    detail: {
+      eyebrow: 'Evaporative air coolers',
+      title: 'Industrial air coolers for factories, warehouses and large sheds',
+      intro: [
+        'An industrial air cooler draws hot outside air through wet cellulose pads. As the water evaporates the air cools down, and a large fan pushes that fresh, cool air into the space. It runs on just a fan and a small pump, with no compressor and no refrigerant, so it cools large and semi-open spaces at a fraction of the running cost of AC.',
+        'It works with doors, windows and roof vents open, and it replaces stale air instead of recirculating it. Every Unicool cooler is fitted with our own honeycomb cooling pads, made in-house at Nimbahera, Rajasthan.',
+      ],
+      photos: [
+        ['assets/cooler/cooler-top.webp', 'Unicool industrial air cooler, top discharge'],
+        ['assets/cooler/cooler-front.jpg', 'Front grille of the cooler'],
+        ['assets/cooler/cooler-inside.jpg', 'Inside the cooler: honeycomb pads and fan'],
+      ],
+      sections: [
+        {
+          eyebrow: 'Where they work',
+          title: 'Industries we cool',
+          list: [
+            'Factories and workshops: production floors, forging, fabrication and assembly lines',
+            'Warehouses and logistics: large floors and loading bays',
+            'Greenhouses and poultry: cooling pad walls with exhaust fans',
+            'Events and tents: pandals, weddings and exhibitions',
+            'Kitchens and restaurants: spot cooling and fresh air for commercial kitchens',
+            'Institutions and halls: schools, community halls and places of worship',
+          ],
+        },
+        {
+          eyebrow: 'Industrial cooler or AC?',
+          title: 'When an industrial cooler is the better choice',
+          head: ['Factor', 'Industrial cooler', 'Air conditioning'],
+          rows: [
+            ['How it cools', 'Evaporation through wet pads, with a fan and small pump', 'Compressor and refrigerant'],
+            ['Air', '100% fresh outside air; doors can stay open', 'Recirculated air in a closed room'],
+            ['Running cost', 'Low: 1.1 to 4.5 kW for 1,000 to 3,000 sq ft per unit', 'High for large or open spaces'],
+            ['Best climate', 'Hot and dry to moderately humid', 'Any, including very humid weather'],
+            ['Best for', 'Factories, warehouses, sheds and semi-open areas', 'Offices, server rooms and sealed spaces'],
+          ],
+          note: 'Evaporative cooling loses some effect in very humid weather. For most of the Indian summer, and for spaces that cannot be sealed, an industrial cooler gives far more cooling per rupee.',
+        },
+        {
+          eyebrow: 'Why Unicool',
+          title: 'Buy direct from the manufacturer',
+          list: [
+            'Own plant at Nimbahera, Rajasthan, so you buy direct from the maker',
+            'Honeycomb cooling pads made in-house in 5090, 6090 and 7090 grades',
+            'Motors from 1.1 to 4.5 kW, single or three phase, with single-speed or VFD control',
+            'Support with sizing, installation, servicing and spare pads',
+          ],
+        },
+        {
+          eyebrow: 'FAQ',
+          title: 'Industrial air coolers: common questions',
+          faqs: [
+            { q: 'What is an industrial cooler?', a: 'A large evaporative cooler that cools air through wet honeycomb pads, using a fan and a small water pump instead of a compressor. It is built for factories, warehouses, sheds and other large spaces.' },
+            { q: 'How much area does one cooler cover?', a: 'From about 1,000 sq ft for an 18,000 CMH unit to about 3,000 sq ft for a 50,000 CMH unit. Roof height, heat load and ventilation change the count, so we confirm it after seeing your site.' },
+            { q: 'Is it better than AC for a factory?', a: 'Usually yes for large, open or semi-open spaces: it costs far less to run and brings in fresh air. AC is the better fit for small sealed rooms or where humidity must be controlled.' },
+            { q: 'How much water does it use?', a: 'Roughly 10–15 litres an hour for an 18,000 CMH unit, up to 25–30 litres an hour for a 50,000 CMH unit, depending on heat and humidity.' },
+            { q: 'Does it need three-phase power?', a: 'No. The 18,000 to 30,000 CMH models come in single or three phase; the 50,000 CMH model needs a three-phase supply.' },
+            { q: 'What is the HSN code for an industrial air cooler?', a: 'Industrial evaporative air coolers are generally billed under HSN 8414 59 30. Our quotation states the code and GST that apply.' },
+            { q: 'Do you supply across India?', a: 'Yes. We dispatch from Nimbahera, Rajasthan, to customers across India. Share your location and requirement and we will quote with delivery.' },
+          ],
+        },
+      ],
+    },
   },
   {
-    photo: 'assets/pad-angle-2.png', name: 'Custom-Cut Panels',
-    body: 'Cut to drawing for retrofits, frames and OEM assemblies.', meta: 'Made to order',
-    features: [['scissors', 'Precision Cutting'], ['gear', 'OEM & Retrofit Support'], ['box', 'Any Shape & Size']],
+    photo: 'assets/cooler/cooler-front-cut.webp', name: 'Industrial Duct Cooler',
+    body: 'Mounted outside the building, it sends cool air through ducts and grills to every corner of a large floor.', meta: '18,000 – 50,000 CMH',
+    features: [['snow', 'Cools Whole Floors'], ['bolt', 'Single or 3 Phase'], ['shield', 'UV-Stabilised Body']],
+    slug: 'industrial-duct-cooler',
+    detail: {
+      eyebrow: 'Duct air coolers',
+      title: 'Duct air coolers, 18,000 to 50,000 CMH',
+      intro: [
+        'A duct air cooler mounts outside the building, on the roof or a wall, and pushes cooled air through ducts and grills to the work areas. Keeping the unit outside keeps water, pads and noise out of the workspace, and one cooler can serve a large floor. It suits factories, warehouses, halls and institutions.',
+        'Our range covers five models with single or three-phase motors and single-speed or VFD control, each fitted with Unicool honeycomb cooling pads made at our Nimbahera plant.',
+      ],
+      photos: [
+        ['assets/cooler/cooler-front.jpg', 'Unicool duct cooler, front grille'],
+        ['assets/cooler/cooler-top.webp', 'Top discharge cooler'],
+        ['assets/cooler/cooler-inside.jpg', 'Inside the cooler: honeycomb pads and fan'],
+      ],
+      sections: [
+        {
+          eyebrow: 'All models',
+          title: 'Duct air coolers in the range',
+          cards: coolerModels,
+          cardName: 'Industrial Duct Cooler',
+        },
+        {
+          eyebrow: 'Compare models',
+          title: 'Five sizes, from 1,000 to 3,000 sq ft per unit',
+          head: ['Model', 'Motor', 'Power supply', 'Covers', 'Water use', 'Air discharge', 'Weight'],
+          rows: coolerModels.map((m) => [`${m.cmh.toLocaleString('en-IN')} CMH / ${m.cfm.toLocaleString('en-IN')} CFM`, m.motor, m.supply, `${m.covers.toLocaleString('en-IN')} sq ft`, m.water, m.discharge, m.weight]),
+          note: 'All five are moulded in UV-stabilised PPCP engineering plastic, use four-sided 100 mm cellulose pads, and come with single-speed or VFD variable speed control.',
+        },
+        {
+          eyebrow: 'Sizing',
+          title: 'How many coolers does your floor need?',
+          sizer: coolerModels,
+          note: 'An estimate from catalogue coverage. Roof height, heat load and ventilation change the count, so we confirm it on a site visit.',
+        },
+        {
+          eyebrow: 'Built for long summers',
+          title: 'What you get with every cooler',
+          list: [
+            'Unicool 100 mm honeycomb cooling pads, made in our own plant',
+            'Rust-free, UV-stabilised body built for outdoor installation',
+            'Single or three-phase motor, with optional VFD speed control',
+            '100% fresh air at a fraction of the power an AC needs',
+            'Installation support, after-sales service and spare pads',
+          ],
+          note: 'For the longest life, fit a phase preventer to protect the motor, clean the filter net and drain the tank regularly, and keep an air exit such as open windows or exhaust fans.',
+        },
+        {
+          eyebrow: 'Ducting projects',
+          title: 'From site survey to after-sales service',
+          list: [
+            'Site survey: floor area, roof height, heat sources and ventilation',
+            'Duct design: cooler count, duct route and grill positions',
+            'Manufacture: coolers and pads made at our Nimbahera plant',
+            'Installation of coolers, ducting and grills',
+            'Testing and commissioning on site',
+            'After-sales service and spare parts',
+          ],
+        },
+        {
+          eyebrow: 'FAQ',
+          title: 'Duct air coolers: common questions',
+          faqs: [
+            { q: 'What is a duct cooler?', a: 'A duct cooler is a large evaporative air cooler installed outside the building, usually on the roof or a wall. It cools outside air through wet honeycomb pads and blows it into the work area through ducts and grills, so one unit can cool a big floor evenly.' },
+            { q: 'Is a duct cooler better than AC?', a: 'For large, semi-open spaces such as factories, warehouses and sheds, yes. It uses a fraction of the power, brings in 100% fresh air instead of recirculating it, and costs far less to install. AC works better in small sealed rooms and in very humid weather, where evaporative cooling is less effective.' },
+            { q: 'What is the difference between a duct cooler and a desert cooler?', a: 'A desert cooler is a portable unit that cools the area right in front of it. A duct cooler moves 18,000 to 50,000 CMH of air, sits outside the building and delivers cool air through ducting to every corner of a large floor.' },
+            { q: 'Which duct cooler do I need for 1,000 sq ft?', a: 'The 18,000 CMH model covers about 1,000 sq ft per unit. Use the sizing tool above to estimate the count for your floor; roof height, heat load and ventilation can change it, so we confirm the final number after seeing your site.' },
+            { q: 'Can a duct cooler run on single phase?', a: 'Yes. The 18,000 to 30,000 CMH models are available with single or three-phase motors. The 50,000 CMH model needs a three-phase supply.' },
+            { q: 'Which air discharge options are available?', a: 'Top and down discharge are available on every model, and side discharge on the 18,000 and 30,000 CMH models. Choose based on where the cooler will be mounted and how the duct will run into the building.' },
+            { q: 'Does Unicool design and install the ducting?', a: 'Our team helps plan the cooler count, duct route and grill positions for your site, and supports installation and commissioning. Share your floor plan and location and we will tell you what we can cover.' },
+            { q: 'What warranty do duct coolers have?', a: 'Warranty terms depend on the model and motor. Ask us for the current warranty with your quotation; fitting a phase preventer is recommended to protect the motor.' },
+          ],
+        },
+      ],
+    },
   },
 ];
 
@@ -73,7 +253,7 @@ export const modelPoints = [
   { num: '03', title: 'Optimized Airflow', body: 'The rigid structure maintains shape even after long use, allowing air to pass freely for maximum cooling.', icon: 'M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2' },
 ];
 
-// how a pad is made: 8 in-house stages, each with a real shop-floor photo
+// how a pad is made: 9 in-house stages, each with a real shop-floor photo
 export const processSteps = [
   { short: 'Resin', title: 'Resin Process', photo: 'assets/process/step-1.jpg', body: 'Raw kraft paper is impregnated with special resin, giving it the strength and water resistance to last for years in wet conditions.' },
   { short: 'Corrugation', title: 'Corrugation Process', photo: 'assets/process/step-2.jpg', body: 'The resin-treated paper runs through precision fluted rollers that press in the exact flute profile, such as 5090, 6090 or 7090.' },
@@ -82,7 +262,8 @@ export const processSteps = [
   { short: 'Glueing', title: 'Glueing Process', photo: 'assets/process/step-5.jpg', body: 'Each layer is bonded with a water-resistant adhesive, turning loose sheets into one rigid, self-supporting block.' },
   { short: 'Oven', title: 'Oven (Block Heating) Process', photo: 'assets/process/step-6.jpg', body: 'The complete block is cured in our oven so the glue and resin fully set, locking in strength and shape.' },
   { short: 'Cutting', title: 'Cutting Process', photo: 'assets/process/step-7.jpg', body: 'Cured blocks are cut on a band saw to the required thickness and size, from standard 50 to 200 mm pads to custom cuts.' },
-  { short: 'Water Testing', title: 'Honeycomb Water Testing', photo: 'assets/process/step-8.jpg', body: 'Finished pads are water-tested for even absorption, smooth drainage and strength before they are packed and shipped.' },
+  { short: 'Water Testing', title: 'Honeycomb Water Testing', photo: 'assets/process/step-8.jpg', body: 'Finished pads are water-tested for even absorption, smooth drainage and strength before they move on to finishing.' },
+  { short: 'Finishing & Packing', title: 'Honeycomb Pad Finishing & Packing Process', photo: 'assets/process/step-9.jpg', body: 'Each pad is hand-sanded to clean, even edges and faces, then inspected and packed securely so it reaches site in perfect shape.' },
 ];
 
 export const benefits = [
@@ -101,19 +282,44 @@ export const counters = [
   { value: 93, suffix: '%', label: 'Peak cooling efficiency' },
 ];
 
-export const galleryCategories = ['Honeycomb Cooling Pad', 'Industrial Air Cooler'];
+export const galleryCategories = ['Honeycomb Cooling Pad', 'Industrial Air Cooler', 'Industrial Duct Cooler', 'Fans', 'Spare Parts'];
 
-// bg: plain backdrop matching photos shot on a light-grey studio background (cooler body is the same white, so no cutout)
+// one card per product; photos[] auto-slide in the card. bg: plain backdrop for photos with a solid (non-transparent) background
 export const galleryItems = [
-  { photo: 'assets/pad-hero.png', cat: 'Honeycomb Cooling Pad', view: 'Front View \u00b7 3D Perspective' },
-  { photo: 'assets/pad-front.png', cat: 'Honeycomb Cooling Pad', view: 'Top View' },
-  { photo: 'assets/pad-angle-1.png', cat: 'Honeycomb Cooling Pad', view: 'Side View' },
-  { photo: 'assets/pad-angle-2.png', cat: 'Honeycomb Cooling Pad', view: 'Flute Size \u00b7 5090' },
-  { photo: 'assets/pad-hero-flip.png', cat: 'Honeycomb Cooling Pad', view: 'Flute Size \u00b7 6090' },
-  { photo: 'assets/pad-angle-1-flip.png', cat: 'Honeycomb Cooling Pad', view: 'Flute Size \u00b7 7090' },
-  { photo: 'assets/cooler/cooler-top.webp', cat: 'Industrial Air Cooler', view: 'Top Discharge \u00b7 3D View' },
-  { photo: 'assets/cooler/cooler-front.jpg', cat: 'Industrial Air Cooler', view: 'Front Grille View', bg: '#f6f6f6' },
-  { photo: 'assets/cooler/cooler-inside.jpg', cat: 'Industrial Air Cooler', view: 'Inside \u00b7 Pads & Fan', bg: '#f7f7f7' },
+  { photos: ['assets/pad-hero.png', 'assets/pad-front.png', 'assets/pad-angle-1.png'], cat: 'Honeycomb Cooling Pad', view: 'Unicool Ecotech' },
+  { photos: ['assets/cooler/cooler-top.webp', 'assets/cooler/cooler-front-cut.webp', 'assets/cooler/cooler-inside-cut.webp'], cat: 'Industrial Air Cooler', view: 'Unicool Ecotech' },
+  { photos: ['assets/unicool/duct-18000.webp', 'assets/unicool/duct-18000-2.webp', 'assets/unicool/duct-18000-3.webp', 'assets/unicool/duct-18000-4.webp'], cat: 'Industrial Duct Cooler', view: '18,000 CMH' },
+  { photos: ['assets/unicool/duct-30000.webp', 'assets/unicool/duct-30000-2.webp', 'assets/unicool/duct-30000-3.webp', 'assets/unicool/duct-30000-4.webp'], cat: 'Industrial Duct Cooler', view: '30,000 CMH' },
+  { photos: ['assets/unicool/duct-50000.webp', 'assets/unicool/duct-50000-2.webp', 'assets/unicool/duct-50000-3.webp', 'assets/unicool/duct-50000-4.webp'], cat: 'Industrial Duct Cooler', view: '50,000 CMH' },
+  // wider range
+  { photos: ['assets/unicool/duct-22000.webp', 'assets/unicool/duct-22000-2.webp', 'assets/unicool/duct-22000-3.webp'], cat: 'Industrial Duct Cooler', view: '22,000 CMH' },
+  { photos: ['assets/unicool/duct-25000.webp', 'assets/unicool/duct-25000-2.webp', 'assets/unicool/duct-25000-3.webp'], cat: 'Industrial Duct Cooler', view: '25,000 CMH' },
+  { photos: ['assets/unicool/duct-ss304.webp', 'assets/unicool/duct-ss304-2.webp', 'assets/unicool/duct-ss304-3.webp'], cat: 'Industrial Duct Cooler', view: 'SS-304 Stainless · 25,000 CMH' },
+  { photos: ['assets/unicool/blower-cooler.webp'], cat: 'Industrial Air Cooler', view: 'Blower Cooler' },
+  { photos: ['assets/unicool/smart-cooler.webp', 'assets/unicool/smart-cooler-2.webp'], cat: 'Industrial Air Cooler', view: 'Smart Cooler SC23' },
+  { photos: ['assets/unicool/garden-cooler.webp', 'assets/unicool/garden-cooler-2.webp', 'assets/unicool/garden-cooler-3.webp', 'assets/unicool/garden-cooler-4.webp', 'assets/unicool/garden-cooler-5.webp'], cat: 'Industrial Air Cooler', view: 'Garden Cooler' },
+  { photos: ['assets/unicool/mini-tent-cooler.webp'], cat: 'Industrial Air Cooler', view: 'Mini Tent Cooler' },
+  { photos: ['assets/unicool/pads.webp', 'assets/unicool/pads-2.webp', 'assets/unicool/pads-4.webp'], cat: 'Honeycomb Cooling Pad', view: 'Cellulose Pads in Colours' },
+  { photos: ['assets/unicool/pad-framing.webp', 'assets/unicool/pad-framing-2.webp'], cat: 'Honeycomb Cooling Pad', view: 'PVC & Aluminium Pad Framing' },
+  { photos: ['assets/unicool/hvls-10ft.webp', 'assets/unicool/hvls-10ft-3.webp'], cat: 'Fans', view: 'HVLS Fan 10 ft' },
+  { photos: ['assets/unicool/hvls-16ft.webp', 'assets/unicool/hvls-16ft-3.webp'], cat: 'Fans', view: 'HVLS Fan 16 ft' },
+  { photos: ['assets/unicool/hvls-18ft.webp', 'assets/unicool/hvls-18ft-3.webp'], cat: 'Fans', view: 'HVLS Fan 18 ft' },
+  { photos: ['assets/unicool/hvls-24ft.webp'], cat: 'Fans', view: 'HVLS Fan 24 ft' },
+  { photos: ['assets/unicool/exhaust-drop-hammer.webp', 'assets/unicool/exhaust-drop-hammer-2.webp'], cat: 'Fans', view: 'Drop Hammer Exhaust Fan 800 mm' },
+  { photos: ['assets/unicool/exhaust-direct-drop-hammer.webp', 'assets/unicool/exhaust-direct-drop-hammer-2.webp'], cat: 'Fans', view: 'Direct Drop Exhaust Fan 800 mm' },
+  { photos: ['assets/unicool/floor-fan.webp'], cat: 'Fans', view: 'Mobile Floor Fan MB1' },
+  { photos: ['assets/unicool/part-fan-motor.webp', 'assets/unicool/part-fan-motor-2.webp'], cat: 'Spare Parts', view: 'Cooler Fan Motor' },
+  { photos: ['assets/unicool/part-3-leaf-blade.webp'], cat: 'Spare Parts', view: '3-Leaf Fan Blade' },
+  { photos: ['assets/unicool/part-4-leaf-blade.webp'], cat: 'Spare Parts', view: '4-Leaf Fan Blade' },
+  { photos: ['assets/unicool/part-5-leaf-blade.webp'], cat: 'Spare Parts', view: '5-Leaf Fan Blade' },
+  { photos: ['assets/unicool/part-controller.webp'], cat: 'Spare Parts', view: 'Cooler Controller' },
+  { photos: ['assets/unicool/part-controller-phase.webp'], cat: 'Spare Parts', view: 'Controller with Phase Preventer' },
+  { photos: ['assets/unicool/part-vfd.webp', 'assets/unicool/part-vfd-2.webp'], cat: 'Spare Parts', view: 'VFD Drive' },
+  { photos: ['assets/unicool/part-water-pump.webp'], cat: 'Spare Parts', view: 'Cooler Water Pump' },
+  { photos: ['assets/unicool/part-drain-valve.webp'], cat: 'Spare Parts', view: 'Tank Drain Valve' },
+  { photos: ['assets/unicool/part-swing-grill.webp'], cat: 'Spare Parts', view: 'Auto Swing Grill' },
+  { photos: ['assets/unicool/part-filter-net.webp'], cat: 'Spare Parts', view: 'Filter Net' },
+  { photos: ['assets/unicool/part-mounting-bracket.webp'], cat: 'Spare Parts', view: 'Cooler Mounting Bracket' },
 ];
 
 export const galleryBadges = [

@@ -130,7 +130,7 @@ function Hero({ parallax }) {
           <div className="rule" style={{ width: 40, background: '#0b7f77' }} />
         </div>
         <h1>Evaporative Honeycomb Cooling Pads engineered for <span style={{ color: '#0b7f77' }}>industrial duty.</span></h1>
-        <p className="hero-lead">Cross-fluted cellulose honeycomb pads for air coolers, greenhouses and poultry houses &mdash; manufactured in standard and custom sizes for distributors and OEMs.</p>
+        <p className="hero-lead">UniCool Ecotech, located in Nimbahera, District Chittorgarh, Rajasthan, is a trusted manufacturer of premium-quality cellulose cooling pads. Our products are designed for domestic and jumbo air coolers, delivering efficient cooling, superior durability, and reliable performance.</p>
         <div className="hero-ctas">
           <a href="#contact" className="btn-primary">Request a Quote <span style={{ fontSize: 17, lineHeight: 1 }}>&rarr;</span></a>
           <a href="#model" className="btn-outline">
@@ -253,7 +253,7 @@ function Products() {
                 ))}
               </div>
               <div className="product-actions">
-                <a href="#contact" className="product-link">View Details <Icon d={ICONS.arrow} size={16} width={2} join="round" /></a>
+                <a href={p.slug ? '#/' + p.slug : '#contact'} className="product-link">View Details <Icon d={ICONS.arrow} size={16} width={2} join="round" /></a>
                 <a href="#contact" className="product-go" aria-label={`Enquire about ${p.name}`}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS.arrow} /></svg>
                 </a>
@@ -370,7 +370,7 @@ function Process() {
           <div className="products-eyebrow">HOW IT WORKS <span className="rule" style={{ width: 54, background: '#0b7f77' }} /></div>
           <h2 className="products-title" style={{ marginBottom: 0 }}>How our pads <span>are made.</span></h2>
         </div>
-        <p className="products-lead why-lead" style={{ margin: 0 }}>Eight in-house stages take raw kraft paper to a finished, water-tested honeycomb cooling pad, all under one roof.</p>
+        <p className="products-lead why-lead" style={{ margin: 0 }}>Nine in-house stages take raw kraft paper to a finished, water-tested and packed honeycomb cooling pad, all under one roof.</p>
       </div>
       <div className="making-wrap">
         <div className="wheel-box">
@@ -532,19 +532,53 @@ function Counters() {
   );
 }
 
+// one card per product; several photos cross-fade on their own (staggered so the grid doesn't flip in sync)
+function GalleryCard({ g, i, onZoom }) {
+  const [k, setK] = useState(0);
+  const n = g.photos.length;
+  useEffect(() => {
+    if (n < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setK((x) => (x + 1) % n), 3000 + (i % 3) * 500);
+    return () => clearInterval(t);
+  }, [n, i]);
+  return (
+    <figure className="gallery-card">
+      <div className="gallery-media" style={g.bg && { background: g.bg }}>
+        {g.photos.map((src, j) => (
+          <img key={src} src={src} alt={j === k ? `${g.cat} \u2014 ${g.view}` : ''} className={'cutout gallery-slide' + (g.bg ? ' flat' : '') + (j === k ? ' on' : '')} loading="lazy" />
+        ))}
+        {n > 1 && (
+          <div className="gallery-dots">
+            {g.photos.map((src, j) => <button key={src} type="button" className={j === k ? 'on' : ''} onClick={() => setK(j)} aria-label={`Photo ${j + 1} of ${n}`} />)}
+          </div>
+        )}
+        <button type="button" className="gallery-zoom" onClick={() => onZoom(g, g.photos[k])} aria-label={`Enlarge ${g.view}`}>
+          <Icon d={ICONS.expand} size={15} width={2} join="round" />
+        </button>
+      </div>
+      <figcaption>
+        <b>{g.cat}</b>
+        <span>{g.view}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Gallery() {
   const [cat, setCat] = useState('All Products');
   const [zoom, setZoom] = useState(null);
   const dialog = useRef(null);
+  const [all, setAll] = useState(false);
   const items = cat === 'All Products' ? galleryItems : galleryItems.filter((g) => g.cat === cat);
-  const open = (g) => { setZoom(g); dialog.current.showModal(); };
+  const shown = all ? items : items.slice(0, 9); // first three rows, the rest behind "Show all"
+  const open = (g, photo) => { setZoom({ ...g, photo }); dialog.current.showModal(); };
   return (
     <section id="gallery" className="gallery">
       <div className="gallery-head">
         <div>
           <div className="products-eyebrow">GALLERY <span className="rule" style={{ width: 34, background: '#0b7f77' }} /></div>
           <h2 className="products-title" style={{ marginBottom: 14 }}>Explore Our<br /><span>Products</span></h2>
-          <p className="products-lead" style={{ marginBottom: 0 }}>A closer look at our honeycomb cooling pads and industrial air coolers, built for performance, durability and sustainable cooling.</p>
+          <p className="products-lead" style={{ marginBottom: 0 }}>A closer look at our honeycomb cooling pads, air coolers, duct coolers, fans and spare parts, built for performance, durability and sustainable cooling.</p>
         </div>
         <div className="gallery-badges">
           {galleryBadges.map((x) => (
@@ -559,27 +593,21 @@ function Gallery() {
       <div className="gallery-bar">
         <div className="gallery-tabs" role="tablist">
           {['All Products', ...galleryCategories].map((c) => (
-            <button key={c} type="button" role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>{c}</button>
+            <button key={c} type="button" role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} onClick={() => { setCat(c); setAll(false); }}>{c}</button>
           ))}
         </div>
       </div>
 
       <div className="gallery-grid">
-        {items.map((g) => (
-          <figure key={g.photo} className="gallery-card">
-            <div className="gallery-media" style={g.bg && { background: g.bg }}>
-              <img src={g.photo} alt={`${g.cat} \u2014 ${g.view}`} className={'cutout' + (g.bg ? ' flat' : '')} />
-              <button type="button" className="gallery-zoom" onClick={() => open(g)} aria-label={`Enlarge ${g.view}`}>
-                <Icon d={ICONS.expand} size={15} width={2} join="round" />
-              </button>
-            </div>
-            <figcaption>
-              <b>{g.cat}</b>
-              <span>{g.view}</span>
-            </figcaption>
-          </figure>
-        ))}
+        {shown.map((g, i) => <GalleryCard key={g.photos[0]} g={g} i={i} onZoom={open} />)}
       </div>
+      {items.length > 9 && (
+        <div className="gallery-more">
+          <button type="button" className="gallery-more-btn" onClick={() => setAll(!all)}>
+            {all ? 'Show less' : `Show all ${items.length} photos`}
+          </button>
+        </div>
+      )}
 
       <div className="gallery-perks">
         {galleryPerks.map((x) => (
@@ -647,8 +675,25 @@ function Certifications() {
   );
 }
 
-function Faq() {
+// shared accordion: home FAQ and product-page FAQs
+function FaqList({ items, id }) {
   const [open, setOpen] = useState(0);
+  return items.map((f, i) => {
+    const isOpen = open === i;
+    return (
+      <div key={f.q} className={'faq-item' + (isOpen ? ' open' : '')}>
+        <button type="button" className="faq-q" aria-expanded={isOpen} aria-controls={`${id}-a-${i}`} onClick={() => setOpen(isOpen ? -1 : i)}>
+          <span className="faq-num">{String(i + 1).padStart(2, '0')}</span>
+          <span className="faq-q-text">{f.q}</span>
+          <span className="faq-sym" aria-hidden="true">{isOpen ? '\u2212' : '+'}</span>
+        </button>
+        {isOpen && <p id={`${id}-a-${i}`} className="faq-a">{f.a}</p>}
+      </div>
+    );
+  });
+}
+
+function Faq() {
   return (
     <section id="faq" className="faq-section">
       <div className="faq-top">
@@ -686,19 +731,7 @@ function Faq() {
 
       <div className="faq-main">
         <div className="faq-panel">
-          {faqs.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={f.q} className={'faq-item' + (isOpen ? ' open' : '')}>
-                <button type="button" className="faq-q" aria-expanded={isOpen} aria-controls={`faq-a-${i}`} onClick={() => setOpen(isOpen ? -1 : i)}>
-                  <span className="faq-num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="faq-q-text">{f.q}</span>
-                  <span className="faq-sym" aria-hidden="true">{isOpen ? '\u2212' : '+'}</span>
-                </button>
-                {isOpen && <p id={`faq-a-${i}`} className="faq-a">{f.a}</p>}
-              </div>
-            );
-          })}
+          <FaqList items={faqs} id="faq" />
         </div>
 
         <aside className="faq-help">
@@ -771,8 +804,129 @@ function Contact() {
   );
 }
 
+// units = floor area / catalogue coverage, rounded up; bar length = airflow relative to the biggest model
+function Sizer({ models }) {
+  const [area, setArea] = useState(20000);
+  const max = Math.max(...models.map((m) => m.cmh));
+  return (
+    <div className="sizer">
+      <label className="sizer-input">Floor area (sq ft)
+        <input type="number" min="0" step="100" value={area} onChange={(e) => setArea(e.target.value)} />
+      </label>
+      <div className="pd-table-wrap">
+        <table className="pd-table sizer-table">
+          <thead><tr><th>Model</th><th>Airflow</th><th>Motor</th><th>Covers</th><th>Units</th></tr></thead>
+          <tbody>
+            {models.map((m) => (
+              <tr key={m.cmh}>
+                <td>{m.cmh.toLocaleString('en-IN')} CMH</td>
+                <td><span className="sizer-bar" style={{ width: (m.cmh / max) * 100 + '%' }} /></td>
+                <td>{m.motor}</td>
+                <td>{m.covers.toLocaleString('en-IN')} sq ft</td>
+                <td className="sizer-units">{area > 0 ? `${Math.ceil(area / m.covers)} units` : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function ProductPage({ p }) {
+  const d = p.detail;
+  const [shot, setShot] = useState(0);
+  return (
+    <main className="pd">
+      <a href="#products" className="pd-back"><Icon d="M19 12H5M12 19l-7-7 7-7" size={16} width={2} join="round" /> All products</a>
+      <div className="pd-top">
+        <div>
+          <div className="products-eyebrow">{d.eyebrow.toUpperCase()} <span className="rule" style={{ width: 54, background: '#0b7f77' }} /></div>
+          <h1 className="products-title">{d.title}</h1>
+          {d.intro.map((t) => <p key={t} className="pd-text">{t}</p>)}
+          <a href="#contact" className="btn-primary" style={{ display: 'inline-flex', marginTop: 10 }}>Request a Quote <span style={{ fontSize: 17, lineHeight: 1 }}>&rarr;</span></a>
+        </div>
+        <div>
+          <img className="pd-main" src={d.photos[shot][0]} alt={d.photos[shot][1]} />
+          <div className="pd-thumbs">
+            {d.photos.map(([src, alt], k) => (
+              <button key={src} type="button" className={k === shot ? 'on' : ''} onClick={() => setShot(k)} aria-label={`Show photo: ${alt}`} aria-pressed={k === shot}>
+                <img src={src} alt="" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      {d.sections.map((s) => (
+        <section key={s.title} className="pd-section">
+          <div className="products-eyebrow">{s.eyebrow.toUpperCase()} <span className="rule" style={{ width: 54, background: '#0b7f77' }} /></div>
+          <h2 className="products-title">{s.title}</h2>
+          {s.rows && (
+            <div className="pd-table-wrap">
+              <table className={'pd-table' + (s.head.length <= 3 ? ' kv' : '')}>
+                <thead><tr>{s.head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+                <tbody>{s.rows.map((r) => <tr key={r[0]}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          {s.cards && (
+            <div className="model-grid">
+              {s.cards.map((m) => (
+                <article key={m.cmh} className="model-card">
+                  <img src={m.photo} alt={`${s.cardName} ${m.cmh.toLocaleString('en-IN')} CMH`} />
+                  <div>
+                    <h3>{s.cardName} {m.cmh.toLocaleString('en-IN')} CMH</h3>
+                    <p>{m.motor} &middot; up to {m.covers.toLocaleString('en-IN')} sq ft</p>
+                    <div className="model-tags">{m.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+          {s.sizer && <Sizer models={s.sizer} />}
+          {s.faqs && <div className="faq-panel pd-faq"><FaqList items={s.faqs} id={`${p.slug}-faq`} /></div>}
+          {s.list && (
+            <ul className="pd-list">
+              {s.list.map((t) => <li key={t}><Icon d="M5 12l5 5L20 7" size={18} width={2.2} join="round" />{t}</li>)}
+            </ul>
+          )}
+          {s.note && <p className="pd-text">{s.note}</p>}
+        </section>
+      ))}
+    </main>
+  );
+}
+
+// ponytail: hash routing (#/<slug>) instead of a router lib; fine while there are only a few product pages
+function useHash() {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const f = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', f);
+    return () => window.removeEventListener('hashchange', f);
+  }, []);
+  return hash;
+}
+
 export default function App() {
   const { pct, y } = useScroll();
+  const hash = useHash();
+  const product = products.find((p) => p.slug && hash === '#/' + p.slug);
+  // product page opens at the top; coming back home, the section anchor didn't exist yet, so scroll to it after render
+  useEffect(() => {
+    if (product) window.scrollTo({ top: 0, behavior: 'instant' }); // instant: html has smooth scroll, which stopped short on mobile
+    else if (/^#[\w-]+$/.test(hash)) document.querySelector(hash)?.scrollIntoView();
+  }, [product]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (product) return (
+    <div className="page">
+      <Nav />
+      <ProductPage p={product} />
+      <footer className="footer">
+        <div>&copy; 2026 Unicool Ecotech</div>
+        <div>Honeycomb Cooling Pad Manufacturing</div>
+      </footer>
+    </div>
+  );
   return (
     <div className="page">
       <div className="scroll-bar" style={{ width: pct + '%' }} />
