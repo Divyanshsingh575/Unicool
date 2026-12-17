@@ -8,7 +8,7 @@ export const navLinks = [
 ];
 
 export const heroStats = [
-  { value: 'Up to 93%', label: 'Cooling efficiency', icon: 'M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9' },
+  { value: '~93%', label: 'Cooling efficiency', icon: 'M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9' },
   { value: '5+ yrs', label: 'Service life', icon: 'M12 21c5-3 7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 2 8 7 11zM12 21V9' },
   { value: 'Custom', label: 'Sizes & bulk supply', icon: 'M4 7h16M4 12h16M4 17h10' },
 ];
