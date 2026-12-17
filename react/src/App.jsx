@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './pad-viewer.js'; // original 3D viewer, unchanged — registers <pad-viewer>
 import {
   navLinks, heroStats, products, productHighlights, productPromises, ICONS, modelPoints, processSteps, benefits,
-  trustedBy, counters, galleryItems, galleryCategories, galleryBadges, galleryPerks, certifications, certPerks, faqs, faqBadges, faqPoints,
+  counters, galleryItems, galleryCategories, galleryBadges, galleryPerks, certifications, certPerks, faqs, faqBadges, faqPoints,
 } from './data.js';
 
 const autoGrid = (min, gap) => ({ gridTemplateColumns: `repeat(auto-fit,minmax(${min}px,1fr))`, gap });
@@ -504,17 +504,6 @@ function Why() {
   );
 }
 
-function TrustedBy() {
-  return (
-    <section className="trusted">
-      <div className="trusted-label">TRUSTED BY DISTRIBUTORS &amp; OEMS ACROSS THE INDUSTRY</div>
-      <div className="trusted-row">
-        {trustedBy.map((name) => <div key={name} className="trusted-name">{name}</div>)}
-      </div>
-    </section>
-  );
-}
-
 function Counters() {
   const ref = useRef(null);
   const t = useCountUp(ref);
@@ -787,6 +776,13 @@ function Contact() {
               <a href="tel:+919833047557">+91 98330 47557</a>
             </div>
           </div>
+          <div className="contact-row">
+            <span className="faq-badge-icon"><Icon d={ICONS.shield} size={20} width={1.8} join="round" /></span>
+            <div>
+              <b>GSTIN</b>
+              <span>08AAEFU7198K1ZE</span>
+            </div>
+          </div>
           <a href="https://maps.app.goo.gl/mJjqMtmLxevVxgHh8" target="_blank" rel="noopener noreferrer" className="btn-primary contact-dir">
             Get Directions <Icon d={ICONS.arrow} size={16} width={2.2} join="round" />
           </a>
@@ -801,6 +797,16 @@ function Contact() {
         </div>
       </div>
     </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div>&copy; 2026 Unicool Ecotech</div>
+      <div>GSTIN: 08AAEFU7198K1ZE</div>
+      <div>Honeycomb Cooling Pad Manufacturing</div>
+    </footer>
   );
 }
 
@@ -921,10 +927,7 @@ export default function App() {
     <div className="page">
       <Nav />
       <ProductPage p={product} />
-      <footer className="footer">
-        <div>&copy; 2026 Unicool Ecotech</div>
-        <div>Honeycomb Cooling Pad Manufacturing</div>
-      </footer>
+      <Footer />
     </div>
   );
   return (
@@ -938,16 +941,12 @@ export default function App() {
       <About />
       <Leadership />
       <Why />
-      <TrustedBy />
       <Counters />
       <Gallery />
       <Certifications />
       <Faq />
       <Contact />
-      <footer className="footer">
-        <div>&copy; 2026 Unicool Ecotech</div>
-        <div>Honeycomb Cooling Pad Manufacturing</div>
-      </footer>
+      <Footer />
     </div>
   );
 }

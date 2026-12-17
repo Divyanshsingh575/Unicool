@@ -8,7 +8,7 @@ export const navLinks = [
 ];
 
 export const heroStats = [
-  { value: '~90%', label: 'Cooling efficiency', icon: 'M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9' },
+  { value: 'Up to 93%', label: 'Cooling efficiency', icon: 'M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9' },
   { value: '5+ yrs', label: 'Service life', icon: 'M12 21c5-3 7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 2 8 7 11zM12 21V9' },
   { value: 'Custom', label: 'Sizes & bulk supply', icon: 'M4 7h16M4 12h16M4 17h10' },
 ];
@@ -272,8 +272,6 @@ export const benefits = [
   { icon: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z', title: 'Uniform Water Spread', body: 'Precision cells wick water evenly top to bottom, preventing dry spots and scaling.', tag: 'No dry spots' },
   { icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2', title: '5+ Year Service Life', body: 'Rigid framing and UV-stable binders hold shape under continuous duty cycles.', tag: '5+ years rated' },
 ];
-
-export const trustedBy = ['AgroVent', 'ClimaWorks', 'GreenAir Ind.', 'CoolTech Distributors', 'FarmZone'];
 
 export const counters = [
   { value: 18, suffix: '+', label: 'Years in cooling pad manufacturing' },
